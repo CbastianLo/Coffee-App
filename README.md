@@ -17,7 +17,7 @@ Calculadora de café, recetas, bitácora diaria y resumen mensual. Es una app we
 
 ## Cómo abrirla
 
-**Opción fácil (GitHub Pages)**: en GitHub ve a *Settings → Pages*, elige la rama y la carpeta `/ (root)` y guarda. En un par de minutos tendrás un enlace : **https://cbastianlo.github.io/Coffee-App/**.
+**Opción fácil (GitHub Pages)**: en GitHub ve a *Settings → Pages*, elige la rama y la carpeta `/ (root)` y guarda. En un par de minutos tendrás tu enlace: **https://cbastianlo.github.io/Coffee-App/**.
 
 **Para instalarla en el celular**: abre ese enlace y elige *Agregar a pantalla de inicio* (en iPhone, desde el botón Compartir de Safari; en Android, desde el menú de Chrome).
 
