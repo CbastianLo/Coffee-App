@@ -17,7 +17,7 @@ Calculadora de café, recetas, bitácora diaria y resumen mensual. Es una app we
 
 ## Cómo abrirla
 
-**Opción fácil (GitHub Pages)**: en GitHub ve a *Settings → Pages*, elige la rama y la carpeta `/ (root)` y guarda. En un par de minutos tendrás un enlace (algo como `https://<tu-usuario>.github.io/SGIS-Vita/`).
+**Opción fácil (GitHub Pages)**: en GitHub ve a *Settings → Pages*, elige la rama y la carpeta `/ (root)` y guarda. En un par de minutos tendrás un enlace : **https://cbastianlo.github.io/Coffee-App/**.
 
 **Para instalarla en el celular**: abre ese enlace y elige *Agregar a pantalla de inicio* (en iPhone, desde el botón Compartir de Safari; en Android, desde el menú de Chrome).
 
@@ -27,7 +27,7 @@ También puedes descargar `index.html` y abrirlo directo en el navegador.
 
 En iPhone/iPad, Ratio se instala desde Safari como app de pantalla de inicio (sin App Store, gratis y sin vencimiento):
 
-1. Abre el enlace de la app en **Safari** (por ejemplo `https://cbastianlo.github.io/SGIS-Vita/`).
+1. Abre el enlace de la app en **Safari** (por ejemplo `https://cbastianlo.github.io/Coffee-App/`).
 2. Toca **Compartir** (el cuadro con la flecha hacia arriba) → **Agregar a pantalla de inicio** → **Agregar**.
 3. Ábrela desde el ícono **Ratio**: se ve a pantalla completa y funciona sin internet.
 
@@ -40,7 +40,7 @@ Detalles:
 
 El archivo **`apk/Ratio.apk`** es la app instalable para Android.
 
-1. En el celular, descarga `Ratio.apk` (desde GitHub, o si tienes Pages activo: `…/SGIS-Vita/apk/Ratio.apk`).
+1. En el celular, descarga `Ratio.apk` (desde GitHub, o si tienes Pages activo: `https://cbastianlo.github.io/Coffee-App/apk/Ratio.apk`).
 2. Ábrelo. Android pedirá permiso para **instalar apps de origen desconocido** desde el navegador o el administrador de archivos: acéptalo.
 3. Si aparece un aviso de *Play Protect*, toca **Instalar de todas formas** (pasa con cualquier app que no venga de Play Store).
 
