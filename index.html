@@ -1167,6 +1167,8 @@ function renderSummary(){
    COPIA DE SEGURIDAD
    ===================================================================== */
 function download(name, text, type){
+  // Dentro de la app de Android, el archivo se guarda con el selector del sistema.
+  if(window.AndroidApp && window.AndroidApp.saveFile){ window.AndroidApp.saveFile(name, text, type); return; }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], {type}));
   a.download = name; document.body.appendChild(a); a.click();
@@ -1338,7 +1340,7 @@ applyTheme();
 renderCalc();
 renderRecipes();
 showTab(location.hash.slice(1) || 'calc');
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+if('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.AndroidApp){
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>

@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+// La app web (index.html, íconos, etc.) vive en la raíz del repositorio.
+// Se copia dentro del APK en cada compilación para que siempre esté al día.
+def webRoot = rootProject.projectDir.parentFile
+def webOut = layout.buildDirectory.dir("webassets")
+
+tasks.register('copyWebApp', Copy) {
+    from(webRoot) {
+        include 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'
+    }
+    into webOut.map { it.dir("www") }
+}
+
+// Firma: usa el keystore indicado en ~/.gradle/gradle.properties o en variables de entorno
+// (MICAFE_KEYSTORE, MICAFE_KEYSTORE_PASSWORD, MICAFE_KEY_ALIAS, MICAFE_KEY_PASSWORD).
+def prop = { String k -> (project.findProperty(k) ?: System.getenv(k)) as String }
+def keystorePath = prop('MICAFE_KEYSTORE')
+
+android {
+    namespace 'com.cbastianlo.micafe'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.cbastianlo.micafe'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        if (keystorePath) {
+            release {
+                storeFile file(keystorePath)
+                storePassword prop('MICAFE_KEYSTORE_PASSWORD')
+                keyAlias prop('MICAFE_KEY_ALIAS')
+                keyPassword prop('MICAFE_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    sourceSets {
+        main.assets.srcDirs += webOut
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.named('preBuild') { dependsOn 'copyWebApp' }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

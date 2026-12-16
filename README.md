@@ -23,6 +23,29 @@ Calculadora de café, recetas, bitácora diaria y resumen mensual. Es una app we
 
 También puedes descargar `index.html` y abrirlo directo en el navegador.
 
+## App para Android (APK)
+
+El archivo **`apk/MiCafe.apk`** es la app instalable para Android.
+
+1. En el celular, descarga `MiCafe.apk` (desde GitHub, o si tienes Pages activo: `…/SGIS-Vita/apk/MiCafe.apk`).
+2. Ábrelo. Android pedirá permiso para **instalar apps de origen desconocido** desde el navegador o el administrador de archivos: acéptalo.
+3. Si aparece un aviso de *Play Protect*, toca **Instalar de todas formas** (pasa con cualquier app que no venga de Play Store).
+
+La app funciona sin internet. **Ojo:** sus datos son independientes de los del navegador. Para pasar tu bitácora: en el navegador usa *Exportar copia* y en la app *Importar copia*.
+
+### Para desarrolladores: compilar el APK
+
+El proyecto está en `android/` (WebView que carga la app web, copiada de la raíz en cada compilación). Requiere JDK 17+ y el Android SDK (plataforma 35).
+
+```bash
+cd android
+echo "sdk.dir=/ruta/al/android-sdk" > local.properties
+export MICAFE_KEYSTORE=/ruta/micafe-firma.jks MICAFE_KEYSTORE_PASSWORD=... MICAFE_KEY_ALIAS=micafe MICAFE_KEY_PASSWORD=...
+./gradlew assembleRelease   # → app/build/outputs/apk/release/app-release.apk
+```
+
+Las actualizaciones deben firmarse **con el mismo keystore** (no está en el repositorio); si no, Android obliga a desinstalar y se pierden los datos.
+
 ## Tus datos
 
 Todo se guarda **en el navegador del dispositivo** donde usas la app. Para no perder nada:
@@ -38,3 +61,5 @@ Todo se guarda **en el navegador del dispositivo** donde usas la app. Para no pe
 | `index.html` | Toda la app |
 | `manifest.webmanifest`, `icon*.png`, `icon.svg` | Nombre e ícono al instalarla |
 | `sw.js` | Hace que funcione sin internet |
+| `apk/MiCafe.apk` | App instalable para Android |
+| `android/` | Proyecto de Android que genera el APK |
