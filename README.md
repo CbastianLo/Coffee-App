@@ -1,4 +1,4 @@
-# ☕ Mi Café
+# ☕ Ratio
 
 Calculadora de café, recetas, bitácora diaria y resumen mensual. Es una app web sencilla que funciona sin internet y se puede instalar en el celular.
 
@@ -25,9 +25,9 @@ También puedes descargar `index.html` y abrirlo directo en el navegador.
 
 ## App para Android (APK)
 
-El archivo **`apk/MiCafe.apk`** es la app instalable para Android.
+El archivo **`apk/Ratio.apk`** es la app instalable para Android.
 
-1. En el celular, descarga `MiCafe.apk` (desde GitHub, o si tienes Pages activo: `…/SGIS-Vita/apk/MiCafe.apk`).
+1. En el celular, descarga `Ratio.apk` (desde GitHub, o si tienes Pages activo: `…/SGIS-Vita/apk/Ratio.apk`).
 2. Ábrelo. Android pedirá permiso para **instalar apps de origen desconocido** desde el navegador o el administrador de archivos: acéptalo.
 3. Si aparece un aviso de *Play Protect*, toca **Instalar de todas formas** (pasa con cualquier app que no venga de Play Store).
 
@@ -61,5 +61,5 @@ Todo se guarda **en el navegador del dispositivo** donde usas la app. Para no pe
 | `index.html` | Toda la app |
 | `manifest.webmanifest`, `icon*.png`, `icon.svg` | Nombre e ícono al instalarla |
 | `sw.js` | Hace que funcione sin internet |
-| `apk/MiCafe.apk` | App instalable para Android |
+| `apk/Ratio.apk` | App instalable para Android |
 | `android/` | Proyecto de Android que genera el APK |

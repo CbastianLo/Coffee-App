@@ -1,6 +1,6 @@
 {
-  "name": "Mi Café – calculadora, recetas y bitácora",
-  "short_name": "Mi Café",
+  "name": "Ratio – calculadora, recetas y bitácora de café",
+  "short_name": "Ratio",
   "lang": "es",
   "start_url": "./#calc",
   "scope": "./",

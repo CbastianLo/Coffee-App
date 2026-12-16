@@ -28,7 +28,7 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Muestra la app web "Mi Café" (incluida dentro del APK) en un WebView.
+ * Muestra la app web "Ratio" (incluida dentro del APK) en un WebView.
  * Los datos (bitácora y recetas) se guardan en el almacenamiento local del WebView.
  */
 public class MainActivity extends Activity {

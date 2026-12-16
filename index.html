@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Calculadora de Café</title>
+<title>Ratio</title>
 <meta name="description" content="Calculadora de café por método y ratio, recetas, bitácora diaria y resumen mensual.">
 <meta name="theme-color" content="#8a4b20" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a130e" media="(prefers-color-scheme: dark)">
@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Café">
+<meta name="apple-mobile-web-app-title" content="Ratio">
 <style>
 :root{
   color-scheme:light;
@@ -252,7 +252,7 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
   <div class="wrap">
     <div class="brand">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M8 13h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" fill="var(--on-accent)"/><path d="M21 14h1.5a2.5 2.5 0 0 1 0 5H21" fill="none" stroke="var(--on-accent)" stroke-width="2"/><path d="M12 6c-1 1.5 1 2.5 0 4M16 6c-1 1.5 1 2.5 0 4" fill="none" stroke="var(--on-accent)" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>Mi Café</span>
+      <span>Ratio</span>
     </div>
     <nav class="topnav" aria-label="Secciones">
       <button data-tab="calc">Calculadora</button>
@@ -1175,7 +1175,7 @@ function download(name, text, type){
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 function exportJSON(){
-  download(`mi-cafe-copia-${todayISO()}.json`, JSON.stringify({app:'mi-cafe', version:1, exported:new Date().toISOString(), entries:DB.entries, recipes:DB.recipes}, null, 2), 'application/json');
+  download(`ratio-copia-${todayISO()}.json`, JSON.stringify({app:'ratio', version:1, exported:new Date().toISOString(), entries:DB.entries, recipes:DB.recipes}, null, 2), 'application/json');
 }
 function exportCSV(){
   const cols = ['fecha','hora','metodo','cafe','gramos_cafe','agua_g','ratio','molienda','temperatura_c','tiempo','calificacion','sabores','receta','notas'];
