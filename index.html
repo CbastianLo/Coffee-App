@@ -9,8 +9,11 @@
 <meta name="theme-color" content="#1a130e" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="Ratio">
 <style>
 :root{
@@ -56,10 +59,11 @@ h1,h2,h3{font-family:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Geo
 h2{font-size:1.15rem}
 h3{font-size:1rem}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation}
+html{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+header.top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
 .brand{display:flex;align-items:center;gap:10px;font-family:ui-serif,Georgia,serif;font-size:1.15rem;font-weight:600;white-space:nowrap}
 .brand svg{width:28px;height:28px;flex:none}
@@ -68,7 +72,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
 .topnav button[aria-current="page"]{background:var(--accent-soft);color:var(--text)}
 .theme-btn{margin-left:auto;border:1px solid var(--border);background:var(--surface);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;color:var(--text-2)}
 .theme-btn svg{width:18px;height:18px}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 nav.bottom button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;color:var(--muted);font-size:.72rem;font-weight:500;border-radius:12px}
 nav.bottom button svg{width:22px;height:22px}
 nav.bottom button[aria-current="page"]{color:var(--accent)}
@@ -903,12 +907,21 @@ function highlightSteps(){
     lastStep = cur;
   }
 }
+// Mantiene la pantalla encendida mientras corre el temporizador (si el navegador lo permite).
+let wakeLock = null;
+async function keepAwake(on){
+  try{
+    if(on && !wakeLock && 'wakeLock' in navigator){ wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+    else if(!on && wakeLock){ await wakeLock.release(); wakeLock = null; }
+  }catch(e){ wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && tStart) keepAwake(true); });
 function startPause(){
-  if(tStart){ tAcc = elapsed(); tStart = null; clearInterval(tInt); $('#tStart').textContent = 'Continuar'; }
-  else { tStart = Date.now(); tInt = setInterval(tick, 250); $('#tStart').textContent = 'Pausar'; }
+  if(tStart){ tAcc = elapsed(); tStart = null; clearInterval(tInt); $('#tStart').textContent = 'Continuar'; keepAwake(false); }
+  else { tStart = Date.now(); tInt = setInterval(tick, 250); $('#tStart').textContent = 'Pausar'; keepAwake(true); }
   tick();
 }
-function resetTimer(){ clearInterval(tInt); tStart = null; tAcc = 0; lastStep = -1; $('#tStart').textContent = 'Iniciar'; tick(); }
+function resetTimer(){ clearInterval(tInt); tStart = null; tAcc = 0; lastStep = -1; $('#tStart').textContent = 'Iniciar'; keepAwake(false); tick(); }
 
 /* =====================================================================
    RECETAS
@@ -1169,6 +1182,20 @@ function renderSummary(){
 function download(name, text, type){
   // Dentro de la app de Android, el archivo se guarda con el selector del sistema.
   if(window.AndroidApp && window.AndroidApp.saveFile){ window.AndroidApp.saveFile(name, text, type); return; }
+  // En iPhone/iPad se abre la hoja de "Compartir" (Guardar en Archivos, AirDrop, WhatsApp…).
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if(isIOS && navigator.canShare){
+    try{
+      const file = new File([text], name, {type});
+      if(navigator.canShare({files:[file]})){
+        navigator.share({files:[file], title:name}).catch(err => { if(err && err.name !== 'AbortError') plainDownload(name, text, type); });
+        return;
+      }
+    }catch(e){}
+  }
+  plainDownload(name, text, type);
+}
+function plainDownload(name, text, type){
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], {type}));
   a.download = name; document.body.appendChild(a); a.click();

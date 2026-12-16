@@ -23,6 +23,19 @@ Calculadora de café, recetas, bitácora diaria y resumen mensual. Es una app we
 
 También puedes descargar `index.html` y abrirlo directo en el navegador.
 
+## iPhone y iPad
+
+En iPhone/iPad, Ratio se instala desde Safari como app de pantalla de inicio (sin App Store, gratis y sin vencimiento):
+
+1. Abre el enlace de la app en **Safari** (por ejemplo `https://cbastianlo.github.io/SGIS-Vita/`).
+2. Toca **Compartir** (el cuadro con la flecha hacia arriba) → **Agregar a pantalla de inicio** → **Agregar**.
+3. Ábrela desde el ícono **Ratio**: se ve a pantalla completa y funciona sin internet.
+
+Detalles:
+- *Exportar copia* abre la hoja de **Compartir** para guardarla en **Archivos**, iCloud Drive, AirDrop o WhatsApp. *Importar copia* la toma desde Archivos.
+- Mientras corre el temporizador, la pantalla no se apaga (iOS 16.4 o más reciente).
+- La app del ícono guarda sus datos aparte de Safari: si ya usabas la versión de Safari, exporta allí e importa en la app.
+
 ## App para Android (APK)
 
 El archivo **`apk/Ratio.apk`** es la app instalable para Android.
@@ -61,5 +74,6 @@ Todo se guarda **en el navegador del dispositivo** donde usas la app. Para no pe
 | `index.html` | Toda la app |
 | `manifest.webmanifest`, `icon*.png`, `icon.svg` | Nombre e ícono al instalarla |
 | `sw.js` | Hace que funcione sin internet |
+| `apple-touch-icon.png` | Ícono en iPhone/iPad |
 | `apk/Ratio.apk` | App instalable para Android |
 | `android/` | Proyecto de Android que genera el APK |
