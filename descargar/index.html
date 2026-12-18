@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ratio — calculadora y bitácora de café</title>
+<meta name="description" content="Calcula el agua exacta para 32 métodos de café, sigue recetas paso a paso y lleva una bitácora de cada taza con resumen mensual. Gratis, sin anuncios y sin internet.">
+<meta name="theme-color" content="#f6f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15100c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ratio — tu café, en su punto">
+<meta property="og:description" content="Calculadora de café para 32 métodos, recetas paso a paso y bitácora con resumen mensual. Descarga gratis para Android o úsala en el navegador.">
+<meta property="og:image" content="https://cbastianlo.github.io/Coffee-App/descargar/img/og.jpg">
+<meta property="og:url" content="https://cbastianlo.github.io/Coffee-App/descargar/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f0e8; --surface:#fffdf9; --surface-2:#f1e8dc;
+  --text:#2b1d13; --text-2:#6b5646; --muted:#8f7a68; --border:#e4d6c5;
+  --accent:#8a4b20; --accent-hover:#743d18; --on-accent:#fffaf4; --accent-soft:#f3e2d0;
+  --hero-glow:#ecd4b8;
+  --shadow:0 1px 2px rgba(60,35,15,.06),0 10px 30px rgba(60,35,15,.08);
+  --phone:#2b1d13;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#15100c; --surface:#211912; --surface-2:#2b2119;
+    --text:#f4eadf; --text-2:#c4b2a0; --muted:#9a8776; --border:#3a2d22;
+    --accent:#d9915a; --accent-hover:#e6a472; --on-accent:#1a120c; --accent-soft:#3b2a1d;
+    --hero-glow:#3a2516;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    --phone:#000;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#15100c; --surface:#211912; --surface-2:#2b2119;
+  --text:#f4eadf; --text-2:#c4b2a0; --muted:#9a8776; --border:#3a2d22;
+  --accent:#d9915a; --accent-hover:#e6a472; --on-accent:#1a120c; --accent-soft:#3b2a1d;
+  --hero-glow:#3a2516;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  --phone:#000;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+h1,h2,h3{font-family:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0;line-height:1.15}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.15rem;color:var(--text-2);max-width:36em}
+section{padding:72px 0}
+.sec-head{max-width:640px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:8px 0 12px}
+.sec-head p{color:var(--text-2);margin:0}
+
+/* ---------- barra superior ---------- */
+header.top{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top);background:var(--bg);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:ui-serif,Georgia,serif;font-size:1.25rem;font-weight:600;text-decoration:none}
+.brand svg{width:32px;height:32px}
+header nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+header nav a{text-decoration:none;color:var(--text-2);font-weight:500;padding:8px 12px;border-radius:999px;font-size:.95rem}
+header nav a:hover{color:var(--text);background:var(--surface-2)}
+header nav .hide-sm{display:none}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1rem;line-height:1.2;transition:transform .12s, background .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn small{display:block;font-weight:500;font-size:.78rem;opacity:.85;margin-top:2px}
+.btn.sm{padding:8px 14px;font-size:.9rem;border-radius:10px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;color:var(--muted);font-size:.9rem}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta svg{width:16px;height:16px;color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{padding:48px 0 32px;background:radial-gradient(60% 60% at 80% 30%,var(--hero-glow),transparent 70%)}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);margin:12px 0 16px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.phones{position:relative;display:flex;justify-content:center;min-height:420px}
+.phone{width:min(260px,62vw);border-radius:38px;padding:9px;background:var(--phone);box-shadow:0 30px 60px rgba(40,20,5,.28),0 0 0 1px rgba(255,255,255,.06) inset;position:relative}
+.phone img{border-radius:30px;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top;background:var(--surface-2)}
+.phones .back{position:absolute;transform:translate(46%,34px) rotate(6deg) scale(.9);opacity:.96;z-index:0;display:none}
+.phones .front{z-index:1;transform:rotate(-3deg)}
+
+/* ---------- cifras ---------- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0;margin:0;list-style:none}
+.stats li{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.stats b{display:block;font-family:ui-serif,Georgia,serif;font-size:2rem;line-height:1.1}
+.stats span{color:var(--text-2);font-size:.92rem}
+
+/* ---------- funciones ---------- */
+.features{display:grid;gap:56px}
+.feature{display:grid;gap:28px;align-items:center}
+.feature .txt h3{font-size:clamp(1.5rem,3.5vw,2rem);margin:8px 0 12px}
+.feature .txt p{color:var(--text-2);margin:0 0 14px}
+.feature ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.feature li{display:flex;gap:10px;align-items:flex-start}
+.feature li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%238a4b20' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.feature .shot{display:flex;justify-content:center}
+.feature .shot .phone{width:min(240px,60vw);transform:none}
+
+/* ---------- métodos ---------- */
+.methods{display:grid;gap:14px}
+.mgroup{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.mgroup h3{font-size:1.1rem;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.mgroup h3 span{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--surface-2);color:var(--text-2);border-radius:999px;padding:5px 12px;font-size:.88rem}
+
+/* ---------- instalación ---------- */
+.install{display:grid;gap:16px}
+.icard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.icard h3{font-size:1.35rem;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.icard h3 svg{width:28px;height:28px;color:var(--accent)}
+.icard>p{color:var(--text-2);margin:0 0 16px}
+.icard ol{margin:0 0 20px;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.icard ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.icard ol li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--text);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.icard .note{font-size:.88rem;color:var(--muted);margin:14px 0 0}
+
+/* ---------- preguntas ---------- */
+.faq{display:grid;gap:10px;max-width:760px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--accent);transition:transform .15s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 16px;color:var(--text-2)}
+
+/* ---------- cierre ---------- */
+.final{text-align:center;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.final h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:10px}
+.final p{color:var(--text-2);margin:0 auto;max-width:32em}
+.final .ctas{justify-content:center}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{color:var(--text-2)}
+
+@media (min-width:720px){
+  header nav .hide-sm{display:inline-block}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .methods{grid-template-columns:repeat(2,1fr)}
+  .install{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  .hero{padding:72px 0 56px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr}
+  .phones{min-height:560px;justify-content:flex-start;padding-left:20px}
+  .phones .back{display:block}
+  .feature{grid-template-columns:1fr 1fr;gap:56px}
+  .feature.rev .shot{order:-1}
+  .methods{grid-template-columns:repeat(3,1fr)}
+  .methods .wide{grid-column:span 2}
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .feature li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23d9915a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")} }
+:root[data-theme="dark"] .feature li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23d9915a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .btn{transition:none} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M8 13h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" fill="var(--on-accent)"/><path d="M21 14h1.5a2.5 2.5 0 0 1 0 5H21" fill="none" stroke="var(--on-accent)" stroke-width="2"/><path d="M12 6c-1 1.5 1 2.5 0 4M16 6c-1 1.5 1 2.5 0 4" fill="none" stroke="var(--on-accent)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Ratio
+    </a>
+    <nav aria-label="Secciones">
+      <a class="hide-sm" href="#funciones">Funciones</a>
+      <a class="hide-sm" href="#instalar">Instalar</a>
+      <a class="btn sm" href="../">Abrir app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Calculadora · Recetas · Bitácora</div>
+        <h1>Tu café,<br><em>en su punto.</em></h1>
+        <p class="lead">Ratio te dice cuánta agua usar para cada método, te guía paso a paso con temporizador y guarda una bitácora de cada taza para que veas, mes a mes, cómo vas preparando tu café.</p>
+        <div class="ctas">
+          <a class="btn primary" href="../apk/Ratio.apk" download="Ratio.apk">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+            <span>Descargar para Android<small>APK · v1.1 · 1 MB</small></span>
+          </a>
+          <a class="btn" href="../">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span>Usar en el navegador<small>iPhone, iPad y computadora</small></span>
+          </a>
+        </div>
+        <div class="meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Gratis</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Sin anuncios ni cuentas</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Funciona sin internet</span>
+        </div>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone back"><picture><source srcset="img/resumen-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/resumen.jpg" alt="" width="390" height="844"></picture></div>
+        <div class="phone front"><picture><source srcset="img/calculadora-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/calculadora.jpg" alt="" width="390" height="844" fetchpriority="high"></picture></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CIFRAS ===== -->
+  <div class="wrap">
+    <ul class="stats">
+      <li><b>32</b><span>métodos de preparación</span></li>
+      <li><b>20</b><span>recetas paso a paso</span></li>
+      <li><b>1 toque</b><span>para registrar cada taza</span></li>
+      <li><b>12 meses</b><span>de resumen y estadísticas</span></li>
+    </ul>
+  </div>
+
+  <!-- ===== FUNCIONES ===== -->
+  <section id="funciones">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Qué hace</div>
+        <h2>Todo lo que necesitas para preparar mejor café</h2>
+        <p>De la primera medida a la última taza del mes, en una sola app.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="txt">
+            <div class="eyebrow">Calculadora</div>
+            <h3>El agua exacta, para cualquier método</h3>
+            <p>Elige el método, los gramos de café y el ratio. Ratio calcula el agua al instante, o al revés: dile cuánto café quieres tomar y te dice cuántos gramos moler.</p>
+            <ul>
+              <li>Filtrado, inmersión, máquina de espresso, cold brew y más</li>
+              <li>Ratios recomendados y un indicador de intensidad</li>
+              <li>Bloom, hielo, leche y dilución calculados por ti</li>
+              <li>Paso a paso con temporizador que te marca cada vertido</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><picture><source srcset="img/calculadora-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/calculadora.jpg" alt="Calculadora de Ratio mostrando 15 g de café y 240 g de agua para un V60" width="390" height="844" loading="lazy"></picture></div></div>
+        </article>
+
+        <article class="feature rev">
+          <div class="txt">
+            <div class="eyebrow">Recetas</div>
+            <h3>Recetas que se ajustan a tu dosis</h3>
+            <p>20 recetas clásicas listas para usar: V60, método 4:6, Chemex, prensa francesa, AeroPress, espresso, cold brew, café de olla y más. Cambia los gramos y todos los pasos se recalculan.</p>
+            <ul>
+              <li>Molienda, temperatura y tiempo de cada receta</li>
+              <li>Guarda tus propias recetas con un toque</li>
+              <li>Ábrelas directo en la calculadora</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><picture><source srcset="img/recetas-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/recetas.jpg" alt="Lista de recetas con los pasos del V60 clásico" width="390" height="844" loading="lazy"></picture></div></div>
+        </article>
+
+        <article class="feature">
+          <div class="txt">
+            <div class="eyebrow">Bitácora</div>
+            <h3>Un diario de cada taza</h3>
+            <p>Registra lo que preparas día a día: el café, los gramos, el agua, la molienda, la temperatura, el tiempo, tu calificación y las notas de sabor.</p>
+            <ul>
+              <li>Se llena sola desde la calculadora, incluido el tiempo</li>
+              <li>Calificación con estrellas y etiquetas de sabor</li>
+              <li>"Repetir" carga una preparación anterior en la calculadora</li>
+              <li>Exporta una copia o pásala a Excel/Sheets (CSV)</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><picture><source srcset="img/bitacora-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/bitacora.jpg" alt="Bitácora con preparaciones del día, calificaciones y notas" width="390" height="844" loading="lazy"></picture></div></div>
+        </article>
+
+        <article class="feature rev">
+          <div class="txt">
+            <div class="eyebrow">Resumen mensual</div>
+            <h3>Mira cómo va tu café, mes a mes</h3>
+            <p>Cada mes, Ratio arma un resumen de tus preparaciones para que descubras tus hábitos y tus mejores tazas.</p>
+            <ul>
+              <li>Preparaciones, días con café, gramos usados y litros</li>
+              <li>Método y café favoritos, calificación y ratio promedio</li>
+              <li>Calendario del mes y gráfica de los últimos 12 meses</li>
+              <li>Tus mejores preparaciones y sabores más frecuentes</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><picture><source srcset="img/resumen-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/resumen.jpg" alt="Resumen mensual con preparaciones, café usado y método favorito" width="390" height="844" loading="lazy"></picture></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MÉTODOS ===== -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">32 métodos</div>
+        <h2>Tu método favorito ya está aquí</h2>
+        <p>Cada uno con su ratio recomendado, molienda, temperatura, tiempo y pasos.</p>
+      </div>
+      <div class="methods">
+        <div class="mgroup wide"><h3>Filtrado <span>10</span></h3><div class="chips">
+          <span class="chip">Hario V60</span><span class="chip">Chemex</span><span class="chip">Kalita Wave</span><span class="chip">Origami</span><span class="chip">Melitta</span><span class="chip">Kono</span><span class="chip">Fondo plano (April, Orea, Stagg)</span><span class="chip">Chorreador / tela</span><span class="chip">Goteo eléctrica</span><span class="chip">Percoladora</span>
+        </div></div>
+        <div class="mgroup"><h3>Inmersión <span>6</span></h3><div class="chips">
+          <span class="chip">Prensa francesa</span><span class="chip">AeroPress</span><span class="chip">Clever</span><span class="chip">Hario Switch</span><span class="chip">Sifón</span><span class="chip">Café de olla</span>
+        </div></div>
+        <div class="mgroup wide"><h3>Máquina de espresso <span>9</span></h3><div class="chips">
+          <span class="chip">Ristretto</span><span class="chip">Espresso</span><span class="chip">Lungo</span><span class="chip">Turbo shot</span><span class="chip">Americano / Long black</span><span class="chip">Cortado</span><span class="chip">Flat white</span><span class="chip">Cappuccino</span><span class="chip">Latte</span>
+        </div></div>
+        <div class="mgroup"><h3>Frío <span>4</span></h3><div class="chips">
+          <span class="chip">Cold brew concentrado</span><span class="chip">Cold brew listo</span><span class="chip">Cold drip / Kyoto</span><span class="chip">Japonés con hielo</span>
+        </div></div>
+        <div class="mgroup wide"><h3>Otros <span>3</span></h3><div class="chips">
+          <span class="chip">Moka italiana</span><span class="chip">Turco / cezve</span><span class="chip">Phin vietnamita</span>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INSTALAR ===== -->
+  <section id="instalar" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Instalar</div>
+        <h2>Llévala en tu celular</h2>
+        <p>En Android, como app. En iPhone y iPad, desde Safari en un minuto.</p>
+      </div>
+      <div class="install">
+        <div class="icard">
+          <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</h3>
+          <p>Android 7 o más reciente.</p>
+          <ol>
+            <li><span>Toca <b>Descargar APK</b> y abre el archivo <b>Ratio.apk</b> al terminar.</span></li>
+            <li><span>Si Android lo pide, permite <b>instalar apps de origen desconocido</b> para tu navegador o administrador de archivos.</span></li>
+            <li><span>Si aparece <b>Play Protect</b>, toca <b>Instalar de todas formas</b>. Pasa con cualquier app que no viene de Play Store.</span></li>
+          </ol>
+          <a class="btn primary" href="../apk/Ratio.apk" download="Ratio.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar APK
+          </a>
+          <p class="note">¿Ya tenías la app (antes "Mi Café")? Esta versión se instala encima y conserva tus datos.</p>
+        </div>
+        <div class="icard">
+          <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.5 4.5 0 0 0-3.5-1.9c-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8a4.7 4.7 0 0 0-4 2.4c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4a10 10 0 0 0 1.3-2.7 4.3 4.3 0 0 1-2.4-4zM14 5.4A4.2 4.2 0 0 0 15 2.4a4.3 4.3 0 0 0-2.8 1.4 4 4 0 0 0-1 2.9A3.5 3.5 0 0 0 14 5.4z"/></svg>iPhone y iPad</h3>
+          <p>Se instala desde Safari, sin App Store.</p>
+          <ol>
+            <li><span>Abre <b>Ratio</b> en <b>Safari</b> con el botón de abajo.</span></li>
+            <li><span>Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></li>
+            <li><span>Elige <b>Agregar a pantalla de inicio</b> y luego <b>Agregar</b>. Se abre a pantalla completa y funciona sin internet.</span></li>
+          </ol>
+          <a class="btn" href="../">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>Abrir Ratio en Safari
+          </a>
+          <p class="note">También funciona en cualquier computadora desde el navegador.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PREGUNTAS ===== -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Preguntas</div>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq">
+        <details><summary>¿Es gratis?</summary><p>Sí. Ratio es gratis, no tiene anuncios y no necesitas crear una cuenta.</p></details>
+        <details><summary>¿Dónde se guardan mis datos?</summary><p>Solo en tu celular o navegador. Nadie más puede ver tu bitácora ni tus recetas: no se envían a ningún servidor.</p></details>
+        <details><summary>¿Cómo paso mi bitácora a otro celular?</summary><p>En <b>Bitácora → Copia de seguridad</b> toca <b>Exportar copia</b> y guarda el archivo. En el otro dispositivo, abre Ratio y toca <b>Importar copia</b>. Te recomendamos exportar una copia de vez en cuando.</p></details>
+        <details><summary>¿Funciona sin internet?</summary><p>Sí. La app de Android no necesita internet. En iPhone, iPad y computadora, después de abrirla una vez también funciona sin conexión.</p></details>
+        <details><summary>¿Por qué Android me muestra un aviso al instalar?</summary><p>Android avisa con cualquier app que no se descarga de Play Store. Ratio no pide permisos especiales: solo usa la vibración para avisarte del siguiente paso del temporizador.</p></details>
+        <details><summary>¿Hay versión para iPhone en la App Store?</summary><p>No hace falta: en iPhone y iPad se agrega desde Safari a la pantalla de inicio y funciona igual que una app, con su ícono y a pantalla completa.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CIERRE ===== -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Prepara tu próxima taza con Ratio</h2>
+      <p>Mide, prepara, anota y mejora. Gratis y sin internet.</p>
+      <div class="ctas">
+        <a class="btn primary" href="../apk/Ratio.apk" download="Ratio.apk">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          <span>Descargar para Android<small>APK · v1.1 · 1 MB</small></span>
+        </a>
+        <a class="btn" href="../"><span>Usar en el navegador</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>☕ Ratio · hecho para tomar mejor café</span>
+    <span><a href="https://github.com/CbastianLo/Coffee-App">Código en GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

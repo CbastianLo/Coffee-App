@@ -2,6 +2,8 @@
 
 Calculadora de café, recetas, bitácora diaria y resumen mensual. Es una app web sencilla que funciona sin internet y se puede instalar en el celular.
 
+**Página de descarga:** https://cbastianlo.github.io/Coffee-App/descargar/ (resumen de la app, APK para Android e instrucciones para iPhone/iPad).
+
 ## Qué incluye
 
 - **Calculadora**: elige el método, los gramos de café y el ratio, y te da el agua (o al revés: cuánta agua/bebida quieres → cuánto café usar).
